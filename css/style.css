@@ -1,158 +1,175 @@
+/* :root は「ページ全体で使える変数」を定義する特別な場所。
+   --色名 のように書いた変数は var(--色名) で他の場所から呼び出せる */
 :root {
-  --pink: #ff5da2;
-  --orange: #ff9248;
-  --yellow: #ffd166;
-  --green: #06d6a0;
-  --blue: #4cc9f0;
-  --purple: #9d4edd;
-  --ink: #1f1a2e;
-  --paper: #fdfbff;
+  --pink: #ff5da2;    /* ヒーロー背景やタグに使うピンク */
+  --orange: #ff9248;  /* ヒーロー背景やタグに使うオレンジ */
+  --yellow: #ffd166;  /* ヒーロー背景やタグに使う黄色 */
+  --green: #06d6a0;   /* タグに使う緑 */
+  --blue: #4cc9f0;    /* タグやアクセントに使う水色 */
+  --purple: #9d4edd;  /* タグやアクセントに使う紫 */
+  --ink: #1f1a2e;     /* 本文の文字色（濃い紫がかった黒） */
+  --paper: #fdfbff;   /* ページ全体の背景色（ほぼ白） */
 }
 
+/* * はすべての要素にかかる指定 */
 * {
+  /* 要素の幅・高さの計算方法をpaddingやborderを含めた合計サイズにする（レイアウト崩れ防止） */
   box-sizing: border-box;
 }
 
+/* body はページ全体の見た目の土台 */
 body {
-  margin: 0;
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
-  color: var(--ink);
-  background: var(--paper);
-  line-height: 1.7;
+  margin: 0;                    /* ブラウザ標準の余白をリセット */
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif; /* 使用フォントの優先順位 */
+  color: var(--ink);             /* 文字色に:rootで定義した変数を使用 */
+  background: var(--paper);      /* 背景色に:rootで定義した変数を使用 */
+  line-height: 1.7;              /* 行の高さ（文字間の縦の余白）を広めに */
 }
 
-/* Hero */
+/* Hero（ページ最上部の大きな見出しエリア）のスタイル */
 .hero {
-  background: linear-gradient(135deg, var(--pink), var(--orange) 45%, var(--yellow) 100%);
-  color: #fff;
-  padding: 6rem 1.5rem 5rem;
-  text-align: center;
+  background: linear-gradient(135deg, var(--pink), var(--orange) 45%, var(--yellow) 100%); /* 斜め方向のグラデーション背景 */
+  color: #fff;                   /* 背景が濃いので文字は白に */
+  padding: 6rem 1.5rem 5rem;     /* 上6rem・左右1.5rem・下5remの内側余白 */
+  text-align: center;            /* 文字を中央揃え */
 }
 
+/* ヒーロー内側のコンテナ：幅を制限して中央に配置する */
 .hero-inner {
-  max-width: 640px;
-  margin: 0 auto;
+  max-width: 640px;   /* 横幅の最大値（広い画面でも文字が伸びすぎないように） */
+  margin: 0 auto;     /* 左右のmarginをautoにして中央寄せ */
 }
 
+/* ヒーロー内の小さなラベル文字（"PORTFOLIO"） */
 .hero-eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 0.8rem;
-  font-weight: 500;
-  opacity: 0.85;
-  margin: 0 0 0.75rem;
+  text-transform: uppercase;  /* 英字を大文字に変換して表示 */
+  letter-spacing: 0.3em;      /* 文字と文字の間隔を広げる */
+  font-size: 0.8rem;          /* 小さめの文字サイズ */
+  font-weight: 500;           /* 文字の太さ（普通よりやや太い） */
+  opacity: 0.85;               /* 少し透明にして控えめな印象に */
+  margin: 0 0 0.75rem;         /* 下方向にだけ余白 */
 }
 
+/* ヒーローの大見出し（名前）のスタイル */
 .hero-title {
-  font-size: clamp(2.25rem, 6vw, 3.5rem);
-  font-weight: 900;
-  margin: 0 0 0.75rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem); /* 画面幅に応じて最小2.25rem〜最大3.5remの間で自動調整 */
+  font-weight: 900;    /* かなり太い文字にする */
+  margin: 0 0 0.75rem; /* 下方向にだけ余白 */
 }
 
+/* 名前の下の肩書き・キャッチコピー */
 .hero-role {
-  font-size: 1.15rem;
-  font-weight: 500;
-  margin: 0 0 2rem;
-  opacity: 0.95;
+  font-size: 1.15rem;  /* やや大きめの文字サイズ */
+  font-weight: 500;    /* 少し太めの文字 */
+  margin: 0 0 2rem;     /* 下に大きめの余白を作りボタンと間隔を空ける */
+  opacity: 0.95;        /* ほぼ不透明（わずかに柔らかい印象） */
 }
 
+/* 「自己紹介を見る」ボタンのスタイル */
 .hero-cta {
-  display: inline-block;
-  background: #fff;
-  color: var(--pink);
-  font-weight: 700;
-  text-decoration: none;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  transition: transform 0.15s ease;
+  display: inline-block;              /* リンクをボタンのように幅・高さを持たせる */
+  background: #fff;                   /* 背景は白 */
+  color: var(--pink);                 /* 文字色はピンク（背景の白と対比させる） */
+  font-weight: 700;                   /* 太字にして目立たせる */
+  text-decoration: none;              /* リンクの下線を消す */
+  padding: 0.85rem 1.75rem;           /* ボタン内側の余白 */
+  border-radius: 999px;               /* 数値を大きくして完全な丸型（ピル型）にする */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* 下方向にふわっとした影をつける */
+  transition: transform 0.15s ease;   /* 位置が変化するときに0.15秒かけて滑らかにアニメーションさせる */
 }
 
+/* ボタンにマウスを乗せたとき（ホバー時）の見た目 */
 .hero-cta:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px); /* 上に2pxだけ浮き上がらせて反応がある感じを出す */
 }
 
-/* Sections */
+/* About・Skillsなど、各セクション共通の余白・幅ルール */
 .section {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+  max-width: 720px;   /* コンテンツ幅の上限 */
+  margin: 0 auto;      /* 中央寄せ */
+  padding: 4rem 1.5rem; /* 上下4rem・左右1.5remの余白 */
 }
 
+/* 各セクションの見出し（About / Skills） */
 .section-title {
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin: 0 0 2rem;
-  position: relative;
-  display: inline-block;
+  font-size: 1.75rem;   /* 見出しの文字サイズ */
+  font-weight: 700;     /* 太字 */
+  margin: 0 0 2rem;      /* 下に余白を作り本文と間隔を空ける */
+  position: relative;    /* 下の::afterで作る線を、この見出しを基準に配置するための指定 */
+  display: inline-block; /* 見出しの幅を文字数分だけに収める（線の位置合わせのため） */
 }
 
+/* 見出しの下に表示する短いアクセントライン（実際のHTML要素ではなくCSSだけで生成） */
 .section-title::after {
-  content: "";
-  display: block;
-  width: 3rem;
-  height: 0.4rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--pink), var(--blue));
-  margin-top: 0.5rem;
+  content: "";     /* 表示する文字がない空の要素を作る */
+  display: block;  /* ブロック要素として改行して表示 */
+  width: 3rem;     /* 線の横幅 */
+  height: 0.4rem;   /* 線の太さ（高さ） */
+  border-radius: 999px; /* 角を丸めてカプセル状にする */
+  background: linear-gradient(90deg, var(--pink), var(--blue)); /* ピンクから水色へのグラデーション */
+  margin-top: 0.5rem; /* 見出し文字との間に少し余白 */
 }
 
-/* About */
+/* About（自己紹介）を囲む白いカード */
 .about-card {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  background: #fff;
-  border-radius: 1.25rem;
-  padding: 2rem;
-  box-shadow: 0 10px 30px rgba(31, 26, 46, 0.08);
+  display: flex;            /* 中の要素（アイコンと文章）を横並びにする */
+  align-items: center;      /* 縦方向の中央で揃える */
+  gap: 1.5rem;               /* アイコンと文章の間隔 */
+  background: #fff;         /* カードの背景色は白 */
+  border-radius: 1.25rem;    /* カードの角を大きく丸める */
+  padding: 2rem;             /* カード内側の余白 */
+  box-shadow: 0 10px 30px rgba(31, 26, 46, 0.08); /* 背景から浮いて見えるような柔らかい影 */
 }
 
+/* 自己紹介カード内の丸いアイコン（絵文字を表示する部分） */
 .about-avatar {
-  flex-shrink: 0;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--blue), var(--purple));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.5rem;
+  flex-shrink: 0;    /* 横幅が狭くなっても縮まないようにする */
+  width: 84px;        /* 円の横幅 */
+  height: 84px;       /* 円の高さ（幅と同じにして正円にする） */
+  border-radius: 50%; /* 角を50%丸めて円形にする */
+  background: linear-gradient(135deg, var(--blue), var(--purple)); /* 水色から紫のグラデーション */
+  display: flex;              /* 中の絵文字を中央に配置するための指定 */
+  align-items: center;        /* 縦方向中央揃え */
+  justify-content: center;    /* 横方向中央揃え */
+  font-size: 2.5rem;          /* 絵文字のサイズ */
 }
 
+/* 自己紹介の文章部分 */
 .about-text {
-  margin: 0;
+  margin: 0; /* pタグ標準の上下余白を消し、カードのpaddingだけに揃える */
 }
 
-/* Skills */
+/* スキルタグを並べるリスト全体 */
 .skill-list {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  list-style: none;   /* リスト先頭の黒丸（・）を非表示にする */
+  display: flex;       /* タグを横方向に並べる */
+  flex-wrap: wrap;      /* 画面幅が足りない場合は自動的に折り返す */
+  gap: 0.75rem;         /* タグ同士の間隔 */
   margin: 0;
   padding: 0;
 }
 
+/* 個々のスキルタグ（丸いラベル）に共通するスタイル */
 .skill-tag {
-  padding: 0.6rem 1.25rem;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #fff;
+  padding: 0.6rem 1.25rem; /* タグ内側の余白 */
+  border-radius: 999px;    /* 完全な丸型（ピル型）にする */
+  font-weight: 700;        /* 太字 */
+  font-size: 0.9rem;       /* やや小さめの文字サイズ */
+  color: #fff;             /* 文字色は白（背景が濃い色のため） */
 }
 
+/* ここから下は各タグの背景色だけを変える個別指定 */
 .skill-tag--pink { background: var(--pink); }
 .skill-tag--orange { background: var(--orange); }
-.skill-tag--yellow { background: var(--yellow); color: var(--ink); }
+.skill-tag--yellow { background: var(--yellow); color: var(--ink); } /* 黄色は明るいので文字色を濃い色に変更 */
 .skill-tag--green { background: var(--green); }
 .skill-tag--blue { background: var(--blue); }
 .skill-tag--purple { background: var(--purple); }
 
-/* Footer */
+/* ページ最下部のフッター（著作権表示） */
 .footer {
-  text-align: center;
-  padding: 2rem 1.5rem 3rem;
-  color: #8b8398;
-  font-size: 0.85rem;
+  text-align: center;  /* 文字を中央揃え */
+  padding: 2rem 1.5rem 3rem; /* 上下左右の余白 */
+  color: #8b8398;       /* 薄いグレー系の文字色で控えめに */
+  font-size: 0.85rem;   /* 小さめの文字サイズ */
 }

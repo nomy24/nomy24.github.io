@@ -1,50 +1,82 @@
+<!-- ページの種類がHTML5であることを宣言 -->
 <!DOCTYPE html>
+<!-- html要素の開始。lang="ja"でこのページの言語が日本語であることを指定 -->
 <html lang="ja">
 <head>
+  <!-- 文字コードをUTF-8に指定（日本語が文字化けしないようにするため） -->
   <meta charset="UTF-8">
+  <!-- スマホなど画面幅に合わせて表示を最適化するための設定 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ブラウザのタブに表示されるページタイトル -->
   <title>[あなたの名前]のポートフォリオ</title>
+  <!-- Googleフォントの読み込みを高速化するための事前接続（1つ目のドメイン） -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Googleフォントの読み込みを高速化するための事前接続（フォント本体を配信するドメイン） -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 実際に使用するフォント「Noto Sans JP」を複数の太さ(weight)付きで読み込み -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- このページの見た目を定義しているCSSファイルを読み込み -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <!-- ページ最上部のヒーローセクション（第一印象を決める大きな見出しエリア） -->
   <header class="hero">
+    <!-- ヒーロー内のテキストをまとめて中央寄せ・幅制限するための内側コンテナ -->
     <div class="hero-inner">
+      <!-- 見出しの上に小さく表示するラベル文字 -->
       <p class="hero-eyebrow">Portfolio</p>
+      <!-- ページ最大の見出し：名前を表示（ここを実際の名前に書き換える） -->
       <h1 class="hero-title">[あなたの名前]</h1>
+      <!-- 名前の下に表示する肩書き・キャッチコピー -->
       <p class="hero-role">[肩書き・キャッチコピーをここに]</p>
+      <!-- クリックするとページ内の#about（自己紹介セクション）まで飛ぶボタン -->
       <a class="hero-cta" href="#about">自己紹介を見る ↓</a>
     </div>
   </header>
 
+  <!-- ページの主要コンテンツをまとめるタグ -->
   <main>
+    <!-- 自己紹介セクション。id="about"はヒーローのリンク先として使われる -->
     <section id="about" class="section">
+      <!-- セクションの見出し -->
       <h2 class="section-title">About</h2>
+      <!-- アイコンと紹介文を横に並べるカード -->
       <div class="about-card">
+        <!-- 顔写真の代わりに絵文字を表示する丸いアイコン部分 -->
         <div class="about-avatar" aria-hidden="true">🙂</div>
+        <!-- 自己紹介文（ここを実際のプロフィール文章に書き換える） -->
         <p class="about-text">
           [ここに自己紹介文を入れます。例：はじめまして、[名前]です。普段は〇〇の分野で活動しており、△△に興味があります。このサイトでは自分の取り組みやスキルを紹介しています。]
         </p>
       </div>
     </section>
 
+    <!-- スキル一覧セクション -->
     <section id="skills" class="section">
+      <!-- セクションの見出し -->
       <h2 class="section-title">Skills</h2>
+      <!-- スキルをタグ（丸いラベル）として並べるリスト -->
       <ul class="skill-list">
+        <!-- 1つ目のスキルタグ（ピンク色）。文字は実際のスキル名に書き換える -->
         <li class="skill-tag skill-tag--pink">[スキル1]</li>
+        <!-- 2つ目のスキルタグ（オレンジ色） -->
         <li class="skill-tag skill-tag--orange">[スキル2]</li>
+        <!-- 3つ目のスキルタグ（黄色） -->
         <li class="skill-tag skill-tag--yellow">[スキル3]</li>
+        <!-- 4つ目のスキルタグ（緑色） -->
         <li class="skill-tag skill-tag--green">[スキル4]</li>
+        <!-- 5つ目のスキルタグ（青色） -->
         <li class="skill-tag skill-tag--blue">[スキル5]</li>
+        <!-- 6つ目のスキルタグ（紫色） -->
         <li class="skill-tag skill-tag--purple">[スキル6]</li>
       </ul>
     </section>
   </main>
 
+  <!-- ページ最下部のフッター（著作権表示など） -->
   <footer class="footer">
+    <!-- コピーライト表示。年と名前は実際の内容に書き換える -->
     <p>&copy; 2026 [あなたの名前]</p>
   </footer>
 
