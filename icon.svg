@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="送迎ルートナビ">
+  <rect width="512" height="512" rx="112" fill="#1f6feb"/>
+  <path d="M150 392c0-70 96-70 96-140S150 182 150 120" fill="none" stroke="#ffffff" stroke-width="26"
+        stroke-linecap="round" stroke-dasharray="4 42"/>
+  <circle cx="150" cy="120" r="30" fill="#ffffff"/>
+  <path d="M330 150c46 0 84 38 84 84 0 62-84 158-84 158s-84-96-84-158c0-46 38-84 84-84z" fill="#ffd43b"/>
+  <circle cx="330" cy="232" r="33" fill="#1f6feb"/>
+</svg>
