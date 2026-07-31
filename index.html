@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>送迎ルートナビ</title>
+<meta name="description" content="職員へ送迎ルートを伝えるためのアプリ。ストリートビューと動画でリアルに確認でき、目印を記録しながら直感的に覚えられます。">
+<meta name="theme-color" content="#1f6feb">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="appbar">
+  <button class="appbar__back" id="backBtn" hidden aria-label="戻る">‹</button>
+  <h1 class="appbar__title" id="appTitle">送迎ルートナビ</h1>
+  <a class="appbar__action" href="#/settings" aria-label="設定">⚙︎</a>
+</header>
+
+<main id="view" class="view" tabindex="-1">
+  <p class="loading">読み込み中…</p>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <a href="#/" data-tab="#/"><span class="tabbar__icon">🚐</span>ルート</a>
+  <a href="#/record" data-tab="#/record"><span class="tabbar__icon">📍</span>目印を記録</a>
+  <a href="#/settings" data-tab="#/settings"><span class="tabbar__icon">⚙︎</span>設定</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

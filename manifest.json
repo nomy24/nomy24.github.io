@@ -1,0 +1,16 @@
+{
+  "name": "送迎ルートナビ",
+  "short_name": "送迎ナビ",
+  "description": "ストリートビューと動画で送迎ルートを覚えられる、職員向けルート共有アプリ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1f6feb",
+  "lang": "ja",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
